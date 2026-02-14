@@ -7,47 +7,56 @@ import { CarouselDots } from "./CarouselDots";
 import { useKeyboardNavigation } from "@/hooks/useKeyboardNavigation";
 import { useImagePreloader } from "@/hooks/useImagePreloader";
 import { toast } from "@/components/ui/use-toast";
+import { X } from "lucide-react";
 
 const images = [
   {
     url: "https://i.postimg.cc/hvFS1YhD/aline.webp",
     name: "Aline Farias",
-    followers: "1.2M"
+    followers: "1.2M",
+    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
   },
   {
     url: "https://i.postimg.cc/8zWwcTMd/download-6.jpg",
     name: "Mel Maia",
-    followers: "958K"
+    followers: "958K",
+    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
   },
   {
     url: "https://i.postimg.cc/TPhCqnDx/Vih.jpg",
     name: "Virgínia Fonseca",
-    followers: "1.5M"
+    followers: "1.5M",
+    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
   },
   {
     url: "https://i.postimg.cc/q7vXjGQD/download-4.jpg",
     name: "Duda Araujo",
-    followers: "2.1M"
+    followers: "2.1M",
+    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
   },
   {
     url: "https://i.postimg.cc/0Nw3ccbd/download.jpg",
     name: "Nathalia Valente",
-    followers: "1.8M"
+    followers: "1.8M",
+    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
   },
   {
     url: "https://i.postimg.cc/ZRDD3VR6/download-1.jpg",
     name: "Taina Costa",
-    followers: "890K"
+    followers: "890K",
+    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
   },
   {
     url: "https://i.postimg.cc/q703X3ZR/lara-silva-10.jpg",
     name: "Lara Silva",
-    followers: "1.7M"
+    followers: "1.7M",
+    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
   },
   {
     url: "https://i.postimg.cc/j2Ly4kjR/download-3.jpg",
     name: "Luiza Sonza",
-    followers: "2.3M"
+    followers: "2.3M",
+    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
   }
 ];
 
@@ -59,38 +68,20 @@ export const Carousel = () => {
   const [touchStartX, setTouchStartX] = useState(0);
   const [isSwiping, setIsSwiping] = useState(false);
   const [swipeDirection, setSwipeDirection] = useState<null | 'left' | 'right'>(null);
+  const [previewOpen, setPreviewOpen] = useState(false);
   const carouselRef = useRef<HTMLDivElement>(null);
   
   const { isLoading, preloadImages } = useImagePreloader(images, currentIndex);
 
-  const next = () => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
-  };
+  const next = () => setCurrentIndex((prev) => (prev + 1) % images.length);
+  const prev = () => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
 
-  const prev = () => {
-    setCurrentIndex((prevIndex) => (prevIndex - 1 + images.length) % images.length);
-  };
-
-  // Set up keyboard navigation with visual feedback
   useKeyboardNavigation({
-    onLeft: () => {
-      prev();
-      showKeyboardFeedback('left');
-    },
-    onRight: () => {
-      next();
-      showKeyboardFeedback('right');
-    },
+    onLeft: () => { prev(); setSwipeDirection('left'); setTimeout(() => setSwipeDirection(null), 500); },
+    onRight: () => { next(); setSwipeDirection('right'); setTimeout(() => setSwipeDirection(null), 500); },
     onSpace: () => toggleAutoPlay()
   });
 
-  // Show visual feedback for keyboard navigation
-  const showKeyboardFeedback = (direction: 'left' | 'right') => {
-    setSwipeDirection(direction);
-    setTimeout(() => setSwipeDirection(null), 500);
-  };
-
-  // Handle touch events for swipe gestures
   const handleTouchStart = (e: React.TouchEvent) => {
     setIsTouched(true);
     setTouchStartX(e.touches[0].clientX);
@@ -99,180 +90,117 @@ export const Carousel = () => {
 
   const handleTouchMove = (e: React.TouchEvent) => {
     if (!isSwiping) return;
-    
-    const touchCurrentX = e.touches[0].clientX;
-    const diff = touchStartX - touchCurrentX;
-    
-    // Determine swipe direction for visual feedback
-    if (Math.abs(diff) > 20) {
-      setSwipeDirection(diff > 0 ? 'right' : 'left');
-    } else {
-      setSwipeDirection(null);
-    }
+    const diff = touchStartX - e.touches[0].clientX;
+    setSwipeDirection(Math.abs(diff) > 20 ? (diff > 0 ? 'right' : 'left') : null);
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
     if (!isSwiping) return;
-    
-    const touchEndX = e.changedTouches[0].clientX;
-    const diff = touchStartX - touchEndX;
-    
-    // If the swipe is significant enough, change slides
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) {
-        next();
-      } else {
-        prev();
-      }
-    }
-    
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) diff > 0 ? next() : prev();
     setIsSwiping(false);
     setSwipeDirection(null);
-    
-    // Reset touch state after a delay to resume autoplay
     setTimeout(() => setIsTouched(false), 5000);
   };
 
-  // Initial image preloading and autoplay setup
+  const handleImageClick = () => {
+    setPreviewOpen(true);
+    setIsAutoPlaying(false);
+  };
+
   useEffect(() => {
     preloadImages();
-    
-    // Auto-advance carousel when not paused
     if (isAutoPlaying && !isHovered && !isTouched) {
       const timer = setInterval(next, 5000);
       return () => clearInterval(timer);
     }
   }, [isAutoPlaying, isHovered, isTouched, currentIndex, preloadImages]);
 
-  // Show welcome toast on first render
   useEffect(() => {
     const hasSeenWelcome = sessionStorage.getItem('hasSeenWelcome');
-    
     if (!hasSeenWelcome) {
       setTimeout(() => {
-        toast({
-          title: "Bem-vindo(a) ao Match Flix!",
-          description: "Confira nosso conteúdo exclusivo.",
-          duration: 5000,
-        });
+        toast({ title: "Bem-vindo(a) ao Match Flix!", description: "Confira nosso conteúdo exclusivo.", duration: 5000 });
         sessionStorage.setItem('hasSeenWelcome', 'true');
       }, 2000);
     }
   }, []);
 
-  // Handle autoplay toggle
   const toggleAutoPlay = () => {
     setIsAutoPlaying(!isAutoPlaying);
-    toast({
-      title: isAutoPlaying ? "Reprodução automática desativada" : "Reprodução automática ativada",
-      duration: 2000,
-    });
+    toast({ title: isAutoPlaying ? "Reprodução automática desativada" : "Reprodução automática ativada", duration: 2000 });
   };
 
   return (
-    <div className="relative w-full max-w-4xl mx-auto group">
-      <div 
-        ref={carouselRef}
-        className="overflow-hidden rounded-2xl aspect-video relative shadow-2xl border border-white/10"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Galeria de influenciadoras"
-      >
-        {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/20 backdrop-blur-sm z-10">
-            <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-          </div>
-        )}
-        
-        {/* Swipe direction indicator */}
-        <AnimatePresence>
-          {swipeDirection && (
-            <motion.div
-              key="swipe-indicator"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.7 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className={`absolute inset-y-0 z-20 flex items-center justify-center w-16 ${
-                swipeDirection === 'left' ? 'left-0' : 'right-0'
-              } bg-gradient-to-r ${
-                swipeDirection === 'left' 
-                  ? 'from-black/50 to-transparent' 
-                  : 'from-transparent to-black/50'
-              }`}
-            >
-              <motion.div
-                animate={{ x: swipeDirection === 'left' ? [0, 10, 0] : [0, -10, 0] }}
-                transition={{ duration: 0.5, ease: "easeInOut" }}
-                className="text-white text-3xl"
-              >
-                {swipeDirection === 'left' ? '←' : '→'}
-              </motion.div>
-            </motion.div>
+    <>
+      <div className="relative w-full max-w-4xl mx-auto group">
+        <div 
+          ref={carouselRef}
+          className="overflow-hidden rounded-2xl aspect-video relative shadow-2xl border border-border cursor-pointer"
+          onMouseEnter={() => setIsHovered(true)}
+          onMouseLeave={() => setIsHovered(false)}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onClick={handleImageClick}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Galeria de modelos"
+        >
+          {isLoading && (
+            <div className="absolute inset-0 flex items-center justify-center bg-background/50 backdrop-blur-sm z-10">
+              <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+            </div>
           )}
-        </AnimatePresence>
+          
+          <AnimatePresence initial={false} mode="wait">
+            <CarouselImage key={currentIndex} image={images[currentIndex]} />
+          </AnimatePresence>
+          
+          <CarouselControls onPrev={(e?: any) => { e?.stopPropagation(); prev(); }} onNext={(e?: any) => { e?.stopPropagation(); next(); }} />
+        </div>
         
-        <AnimatePresence initial={false} mode="wait">
-          <CarouselImage 
-            key={currentIndex}
-            image={images[currentIndex]} 
-          />
-        </AnimatePresence>
+        <CarouselDots total={images.length} current={currentIndex} onChange={setCurrentIndex} />
         
-        <CarouselControls onPrev={prev} onNext={next} />
+        <div className="absolute top-4 right-4 bg-background/60 backdrop-blur-sm text-foreground px-3 py-1 rounded-full text-sm font-medium border border-border z-10">
+          {currentIndex + 1} / {images.length}
+        </div>
+      </div>
 
-        {/* Touch swipe hint - shows briefly on mobile */}
-        <AnimatePresence>
-          {!isTouched && (
+      {/* Preview Modal */}
+      <AnimatePresence>
+        {previewOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
+            onClick={() => { setPreviewOpen(false); setIsAutoPlaying(true); }}
+          >
             <motion.div
-              className="absolute inset-0 z-20 pointer-events-none lg:hidden flex items-center justify-center"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.7 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", damping: 25 }}
+              className="relative max-w-2xl w-full"
+              onClick={(e) => e.stopPropagation()}
             >
-              <motion.div
-                className="bg-black/40 backdrop-blur-sm text-white px-4 py-2 rounded-full"
-                animate={{ x: [0, -10, 10, 0] }}
-                transition={{ 
-                  duration: 1.5, 
-                  repeat: 2, 
-                  repeatType: "reverse",
-                  delay: 1
-                }}
-                onAnimationComplete={() => setIsTouched(true)}
+              <button
+                onClick={() => { setPreviewOpen(false); setIsAutoPlaying(true); }}
+                className="absolute -top-10 right-0 text-foreground/70 hover:text-foreground transition-colors"
               >
-                Deslize para navegar
-              </motion.div>
+                <X className="w-6 h-6" />
+              </button>
+              <p className="text-center text-foreground font-semibold mb-3">{images[currentIndex].name}</p>
+              <img
+                src={images[currentIndex].preview}
+                alt={`Prévia de ${images[currentIndex].name}`}
+                className="w-full rounded-xl border border-border"
+              />
             </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-      
-      <CarouselDots 
-        total={images.length} 
-        current={currentIndex} 
-        onChange={setCurrentIndex} 
-      />
-      
-      {/* Image counter badge */}
-      <div className="absolute top-4 right-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm font-medium border border-white/10 z-10">
-        {currentIndex + 1} / {images.length}
-      </div>
-      
-      {/* Autoplay toggle button */}
-      <button 
-        onClick={toggleAutoPlay}
-        className={`absolute bottom-4 right-4 ${isAutoPlaying ? 'text-primary' : 'text-white/70'} bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full text-sm z-10 hover:bg-black/70 transition-colors`}
-        aria-label={isAutoPlaying ? "Pausar reprodução automática" : "Iniciar reprodução automática"}
-      >
-        {isAutoPlaying ? "Auto ⏸" : "Auto ▶"}
-      </button>
-    </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
