@@ -7,59 +7,58 @@
 
 @layer base {
   :root {
-    /* Light mode colors */
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 346.8 77.2% 49.8%;
-    --primary-foreground: 355.7 100% 97.3%;
-    --primary-glow: 346.8 77.2% 59.8%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
+    /* Light mode - warm dark theme */
+    --background: 0 0% 7%;
+    --foreground: 30 20% 92%;
+    --card: 0 0% 10%;
+    --card-foreground: 30 20% 92%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 30 20% 92%;
+    --primary: 12 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 20 90% 60%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 30 20% 92%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 30 10% 55%;
+    --accent: 0 0% 16%;
+    --accent-foreground: 30 20% 92%;
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 346.8 77.2% 49.8%;
-    --radius: 0.75rem;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
+    --ring: 12 80% 55%;
+    --radius: 0.5rem;
     
     /* Enhanced design tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
-    --gradient-hero: linear-gradient(135deg, hsl(346.8 77.2% 49.8%), hsl(280 77.2% 49.8%), hsl(346.8 77.2% 49.8%));
-    --shadow-elegant: 0 10px 30px -10px hsl(var(--primary) / 0.3);
-    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.4);
+    --gradient-primary: linear-gradient(135deg, hsl(12 80% 55%), hsl(20 90% 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(12 80% 55%), hsl(30 90% 55%));
+    --shadow-elegant: 0 10px 30px -10px hsl(12 80% 55% / 0.3);
+    --shadow-glow: 0 0 30px hsl(20 90% 60% / 0.3);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .dark {
-    /* Dark mode colors */
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 346.8 77.2% 49.8%;
-    --primary-foreground: 355.7 100% 97.3%;
-    --primary-glow: 346.8 77.2% 59.8%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 346.8 77.2% 49.8%;
+    --background: 0 0% 5%;
+    --foreground: 30 20% 92%;
+    --card: 0 0% 8%;
+    --card-foreground: 30 20% 92%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 30 20% 92%;
+    --primary: 12 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 20 90% 60%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 30 20% 92%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 30 10% 50%;
+    --accent: 0 0% 14%;
+    --accent-foreground: 30 20% 92%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 30 20% 92%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 12 80% 55%;
   }
 }
 
@@ -170,7 +169,7 @@
 }
 
 .text-gradient {
-  @apply bg-gradient-to-br from-white via-pink-200 to-white/70 bg-clip-text text-transparent;
+  @apply bg-gradient-to-br from-white via-orange-200 to-white/70 bg-clip-text text-transparent;
 }
 
 /* Custom scrollbar styling */
