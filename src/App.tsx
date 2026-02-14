@@ -17,7 +17,7 @@ import MyMovies from "./pages/MyMovies";
 import Films from "./pages/Films";
 import Series from "./pages/Series";
 import Plans from "./pages/Plans";
-import { StickyCTA } from "./components/StickyCTA";
+
 import { ThemeProvider } from "./components/ThemeProvider";
 
 const queryClient = new QueryClient();
@@ -43,7 +43,7 @@ const App = () => {
               <AuthProvider>
                 <Toaster />
                 <Sonner />
-                <StickyCTA />
+                
                 <Routes>
                   <Route path="/" element={<Index />} />
                   <Route path="/cadastro" element={<Register />} />
