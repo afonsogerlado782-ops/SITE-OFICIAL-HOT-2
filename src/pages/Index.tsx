@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { features, plans } from "@/data/homePageData";
 import { HeroSection } from "@/components/HeroSection";
 import { LoadingButton } from "@/components/LoadingButton";
-import { Carousel } from "@/components/Carousel";
+import { ExclusiveCarousel } from "@/components/ExclusiveCarousel/ExclusiveCarousel";
 
 const Index = () => {
   const { isLoggedIn } = useAuth();
@@ -17,13 +17,8 @@ const Index = () => {
       <Header />
       <HeroSection />
 
-      {/* Carousel - Prévias das Modelos */}
-      <section className="py-12 md:py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="text-xl md:text-2xl font-bold text-center mb-6">Conteúdo Exclusivo</h2>
-          <Carousel />
-        </div>
-      </section>
+      {/* Carousel - Conteúdo Exclusivo */}
+      <ExclusiveCarousel />
 
       {/* Features */}
       <section className="py-16 md:py-20">
