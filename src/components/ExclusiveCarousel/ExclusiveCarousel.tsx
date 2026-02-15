@@ -17,7 +17,6 @@ export const ExclusiveCarousel = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalIndex, setModalIndex] = useState(0);
   const swiperRef = useRef<SwiperType | null>(null);
-  const touchStartRef = useRef<{ x: number; y: number; time: number } | null>(null);
 
   const openModal = (index: number) => {
     setModalIndex(index);
@@ -28,22 +27,6 @@ export const ExclusiveCarousel = () => {
   const closeModal = () => {
     setModalOpen(false);
     swiperRef.current?.autoplay?.start();
-  };
-
-  const handlePointerDown = (e: React.PointerEvent) => {
-    touchStartRef.current = { x: e.clientX, y: e.clientY, time: Date.now() };
-  };
-
-  const handlePointerUp = (e: React.PointerEvent) => {
-    if (!touchStartRef.current) return;
-    const dx = Math.abs(e.clientX - touchStartRef.current.x);
-    const dy = Math.abs(e.clientY - touchStartRef.current.y);
-    const dt = Date.now() - touchStartRef.current.time;
-    // Only open modal on tap (small movement, short duration)
-    if (dx < 10 && dy < 10 && dt < 300) {
-      openModal(swiperRef.current?.realIndex ?? activeIndex);
-    }
-    touchStartRef.current = null;
   };
 
   return (
@@ -80,10 +63,6 @@ export const ExclusiveCarousel = () => {
             <ChevronRight className="w-5 h-5 text-foreground" />
           </button>
 
-          <div
-            onPointerDown={handlePointerDown}
-            onPointerUp={handlePointerUp}
-          >
           <Swiper
             modules={[Autoplay, Navigation, Pagination]}
             onSwiper={(swiper) => (swiperRef.current = swiper)}
@@ -97,7 +76,10 @@ export const ExclusiveCarousel = () => {
           >
             {models.map((model, index) => (
               <SwiperSlide key={index}>
-                <div className="relative w-full h-full aspect-video">
+                <div 
+                  className="relative w-full h-full aspect-video"
+                  onClick={() => openModal(swiperRef.current?.realIndex ?? activeIndex)}
+                >
                   <img
                     src={model.url}
                     alt={model.name}
@@ -157,7 +139,6 @@ export const ExclusiveCarousel = () => {
               </SwiperSlide>
             ))}
           </Swiper>
-          </div>
 
           {/* Dots indicator */}
           <div className="flex justify-center mt-5 gap-2">

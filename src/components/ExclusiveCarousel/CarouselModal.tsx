@@ -92,7 +92,7 @@ export const CarouselModal = ({
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={model.url}
+              src={model.preview}
               alt={model.name}
               className="w-full h-full max-h-[70vh] object-contain rounded-2xl shadow-2xl"
               draggable={false}
