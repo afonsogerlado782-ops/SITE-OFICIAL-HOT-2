@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Play } from "lucide-react";
 
 export const Footer = () => {
-  const currentYear = new Date().getFullYear();
+
 
   return (
     <footer className="border-t border-border bg-card">
@@ -17,7 +17,7 @@ export const Footer = () => {
               Conteúdo premium com acesso vitalício.
             </p>
           </div>
-          
+
           <div>
             <h3 className="font-medium text-sm mb-3">Links</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
@@ -26,7 +26,7 @@ export const Footer = () => {
               <li><Link to="/login" className="hover:text-foreground transition-colors">Login</Link></li>
             </ul>
           </div>
-          
+
           <div>
             <h3 className="font-medium text-sm mb-3">Legal</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
@@ -40,10 +40,13 @@ export const Footer = () => {
             </ul>
           </div>
         </div>
-        
+
         <div className="border-t border-border mt-8 pt-6 text-center">
           <p className="text-xs text-muted-foreground">
-            &copy; {currentYear} MatchFlix. Todos os direitos reservados.
+            &copy; 2023 MatchFlix. Todos os direitos reservados.
+          </p>
+          <p className="text-xs text-muted-foreground mt-1">
+            CNPJ: 58.971.404/0001-02
           </p>
         </div>
       </div>

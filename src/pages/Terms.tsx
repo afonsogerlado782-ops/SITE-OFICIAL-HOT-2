@@ -2,17 +2,19 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FileText, Shield, AlertTriangle, Check } from "lucide-react";
+import { BackButton } from "@/components/BackButton";
 
 const Terms = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-12">
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-12 relative">
+      <BackButton className="text-gray-800 hover:bg-gray-100" />
       <div className="container mx-auto px-4">
         <div className="flex justify-center mb-8">
           <Link to="/" className="inline-block">
             <img src="/logo.png" alt="Match Flix" className="h-16 w-auto" />
           </Link>
         </div>
-        
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -23,12 +25,12 @@ const Terms = () => {
             <FileText className="w-6 h-6 text-primary" />
             <h1 className="text-3xl font-bold text-gray-800">Termos de Serviço</h1>
           </div>
-          
+
           <div className="prose prose-lg max-w-none">
             <p className="text-gray-600 mb-6">
               Última atualização: {new Date().toLocaleDateString('pt-BR')}
             </p>
-            
+
             <section className="mb-8">
               <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
                 <Shield className="w-5 h-5 text-primary" />
@@ -41,7 +43,7 @@ const Terms = () => {
                 Ao acessar ou usar o Serviço, você concorda em estar vinculado a estes Termos. Se você não concordar com alguma parte dos termos, não poderá acessar o Serviço.
               </p>
             </section>
-            
+
             <section className="mb-8">
               <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
                 <Check className="w-5 h-5 text-primary" />
@@ -51,7 +53,7 @@ const Terms = () => {
                 O Serviço é destinado apenas para pessoas com idade igual ou superior a 18 anos. Ao acessar ou utilizar o Serviço, você declara e garante que tem pelo menos 18 anos de idade e que tem capacidade total para celebrar este contrato.
               </p>
             </section>
-            
+
             <section className="mb-8">
               <h2 className="text-xl font-semibold mb-4">Contas</h2>
               <p className="text-gray-700 mb-4">
@@ -64,7 +66,7 @@ const Terms = () => {
                 Você concorda em não divulgar sua senha a terceiros. Você deve nos notificar imediatamente após tomar conhecimento de qualquer violação de segurança ou uso não autorizado de sua conta.
               </p>
             </section>
-            
+
             <section className="mb-8">
               <h2 className="text-xl font-semibold mb-4 flex items-center gap-2">
                 <AlertTriangle className="w-5 h-5 text-primary" />
@@ -77,7 +79,7 @@ const Terms = () => {
                 Ao postar Conteúdo no ou através do Serviço, você declara e garante que: (i) o Conteúdo é seu (você o possui) e/ou você tem o direito de usá-lo e conceder a nós os direitos e licença conforme previsto nestes Termos, e (ii) que a postagem de seu Conteúdo no ou através do Serviço não viola os direitos de privacidade, direitos de publicidade, direitos autorais, direitos contratuais ou quaisquer outros direitos de qualquer pessoa ou entidade.
               </p>
             </section>
-            
+
             <section className="mb-8">
               <h2 className="text-xl font-semibold mb-4">Alterações</h2>
               <p className="text-gray-700 mb-4">
@@ -87,7 +89,7 @@ const Terms = () => {
                 Ao continuar a acessar ou usar nosso Serviço após essas revisões se tornarem efetivas, você concorda em estar vinculado aos termos revisados. Se você não concordar com os novos termos, por favor, pare de usar o Serviço.
               </p>
             </section>
-            
+
             <section>
               <h2 className="text-xl font-semibold mb-4">Contato</h2>
               <p className="text-gray-700 mb-4">
@@ -99,7 +101,7 @@ const Terms = () => {
             </section>
           </div>
         </motion.div>
-        
+
         <div className="mt-8 text-center">
           <Link to="/" className="text-primary hover:underline text-sm">
             Voltar para a página inicial

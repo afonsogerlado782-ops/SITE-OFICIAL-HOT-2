@@ -8,6 +8,7 @@ import { resetPassword } from "@/services/authService";
 import { Footer } from "@/components/Footer";
 import { motion } from "framer-motion";
 import { Lock, Eye, EyeOff, ArrowLeft, Check, X } from "lucide-react";
+import { BackButton } from "@/components/BackButton";
 
 const PasswordReset = () => {
   const { token } = useParams();
@@ -22,7 +23,7 @@ const PasswordReset = () => {
   const [passwordStrength, setPasswordStrength] = useState(0);
   const [passwordMessage, setPasswordMessage] = useState("");
   const [error, setError] = useState("");
-  
+
   // Function to check password strength
   const checkPasswordStrength = (password: string) => {
     let strength = 0;
@@ -84,29 +85,29 @@ const PasswordReset = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    
+
     if (!password) {
       setError("Por favor, digite uma nova senha");
       return;
     }
-    
+
     if (password.length < 6) {
       setError("A senha deve ter pelo menos 6 caracteres");
       return;
     }
-    
+
     if (password !== confirmPassword) {
       setError("As senhas não coincidem");
       return;
     }
-    
+
     setIsSubmitting(true);
-    
+
     // Simulating API delay
     setTimeout(() => {
       if (token) {
         const result = resetPassword(token, password);
-        
+
         if (result.success) {
           setResetComplete(true);
           toast({
@@ -124,33 +125,34 @@ const PasswordReset = () => {
       } else {
         setError("Token inválido");
       }
-      
+
       setIsSubmitting(false);
     }, 1000);
   };
-  
+
   if (!tokenValid) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+      <div className="min-h-screen bg-black relative">
+        <BackButton className="text-gray-100 hover:bg-gray-800" />
         <div className="container mx-auto px-4 py-12">
           <div className="flex justify-center">
             <Link to="/" className="inline-block mb-8">
-              <span className="text-2xl font-bold">MatchFlix</span>
+              <span className="text-2xl font-bold text-white">MatchFlix</span>
             </Link>
           </div>
-          
+
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-xl border border-gray-100"
+            className="max-w-md mx-auto bg-neutral-900 p-8 rounded-2xl shadow-xl border border-neutral-800"
           >
             <div className="text-center py-8">
-              <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <X className="w-8 h-8 text-red-500" />
+              <div className="w-16 h-16 bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                <X className="w-8 h-8 text-red-400" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Link Inválido</h3>
-              <p className="text-gray-600 mb-6">
+              <h3 className="text-xl font-bold mb-2 text-white">Link Inválido</h3>
+              <p className="text-gray-300 mb-6">
                 Este link de redefinição de senha é inválido ou expirou.
               </p>
               <Link to="/recuperar-senha">
@@ -165,29 +167,30 @@ const PasswordReset = () => {
       </div>
     );
   }
-  
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="min-h-screen bg-black relative">
+      <BackButton className="text-gray-100 hover:bg-gray-800" />
       <div className="container mx-auto px-4 py-12">
         <div className="flex justify-center">
           <Link to="/" className="inline-block mb-8">
-            <span className="text-2xl font-bold">MatchFlix</span>
+            <span className="text-2xl font-bold text-white">MatchFlix</span>
           </Link>
         </div>
-        
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="max-w-md mx-auto bg-white p-8 rounded-2xl shadow-xl border border-gray-100"
+          className="max-w-md mx-auto bg-neutral-900 p-8 rounded-2xl shadow-xl border border-neutral-800"
         >
           {resetComplete ? (
             <div className="text-center py-8">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Check className="w-8 h-8 text-green-500" />
+              <div className="w-16 h-16 bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Check className="w-8 h-8 text-green-400" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Senha Redefinida!</h3>
-              <p className="text-gray-600 mb-6">
+              <h3 className="text-xl font-bold mb-2 text-white">Senha Redefinida!</h3>
+              <p className="text-gray-300 mb-6">
                 Sua senha foi redefinida com sucesso. Agora você pode fazer login com sua nova senha.
               </p>
               <Link to="/login">
@@ -199,17 +202,17 @@ const PasswordReset = () => {
           ) : (
             <>
               <div className="text-center mb-6">
-                <h2 className="text-2xl font-bold text-gray-800 mb-2">
+                <h2 className="text-2xl font-bold text-white mb-2">
                   Redefinir Senha
                 </h2>
-                <p className="text-gray-600">
+                <p className="text-gray-300">
                   Digite sua nova senha abaixo.
                 </p>
               </div>
-              
+
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-300 mb-1">
                     Nova senha
                   </label>
                   <div className="relative">
@@ -224,14 +227,12 @@ const PasswordReset = () => {
                         setPassword(e.target.value);
                         checkPasswordStrength(e.target.value);
                       }}
-                      className={`w-full pl-10 pr-12 py-3 rounded-lg border ${
-                        error ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                      } focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary`}
+                      className={`w-full pl-10 pr-12 py-3 rounded-lg border ${error ? 'border-red-500 bg-neutral-950' : 'border-neutral-700 bg-neutral-950'} text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary`}
                       disabled={isSubmitting}
                     />
                     <button
                       type="button"
-                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-200"
                       onClick={() => setShowPassword(prev => !prev)}
                     >
                       {showPassword ? (
@@ -241,33 +242,32 @@ const PasswordReset = () => {
                       )}
                     </button>
                   </div>
-                  
+
                   {/* Password strength indicator */}
                   {password && (
                     <div className="mt-2">
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-xs font-medium text-gray-700">Força da senha:</span>
-                        <span className={`text-xs font-medium ${
-                          passwordStrength <= 1 ? 'text-red-500' :
+                        <span className="text-xs font-medium text-gray-300">Força da senha:</span>
+                        <span className={`text-xs font-medium ${passwordStrength <= 1 ? 'text-red-500' :
                           passwordStrength <= 2 ? 'text-orange-500' :
-                          passwordStrength <= 3 ? 'text-yellow-500' :
-                          passwordStrength <= 4 ? 'text-lime-500' : 'text-green-500'
-                        }`}>
+                            passwordStrength <= 3 ? 'text-yellow-500' :
+                              passwordStrength <= 4 ? 'text-lime-500' : 'text-green-500'
+                          }`}>
                           {passwordMessage}
                         </span>
                       </div>
-                      <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
-                        <div 
-                          className={`h-full ${getPasswordStrengthColor()}`} 
+                      <div className="w-full h-1.5 bg-neutral-800 rounded-full overflow-hidden">
+                        <div
+                          className={`h-full ${getPasswordStrengthColor()}`}
                           style={{ width: `${Math.min(passwordStrength * 20, 100)}%` }}
                         />
                       </div>
                     </div>
                   )}
                 </div>
-                
+
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-300 mb-1">
                     Confirmar senha
                   </label>
                   <div className="relative">
@@ -279,14 +279,12 @@ const PasswordReset = () => {
                       placeholder="Confirme sua senha"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className={`w-full pl-10 pr-12 py-3 rounded-lg border ${
-                        error && password !== confirmPassword ? 'border-red-300 bg-red-50' : 'border-gray-300'
-                      } focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary`}
+                      className={`w-full pl-10 pr-12 py-3 rounded-lg border ${error && password !== confirmPassword ? 'border-red-500 bg-neutral-950' : 'border-neutral-700 bg-neutral-950'} text-white placeholder:text-neutral-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary`}
                       disabled={isSubmitting}
                     />
                     <button
                       type="button"
-                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600"
+                      className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-200"
                       onClick={() => setShowConfirmPassword(prev => !prev)}
                     >
                       {showConfirmPassword ? (
@@ -296,9 +294,9 @@ const PasswordReset = () => {
                       )}
                     </button>
                   </div>
-                  {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
+                  {error && <p className="text-red-400 text-sm mt-1">{error}</p>}
                 </div>
-                
+
                 <div className="pt-2">
                   <Button
                     type="submit"
@@ -318,7 +316,7 @@ const PasswordReset = () => {
                   </Button>
                 </div>
               </form>
-              
+
               <div className="mt-6 text-center">
                 <Link to="/login" className="flex items-center justify-center gap-1 text-primary hover:underline text-sm">
                   <ArrowLeft className="h-4 w-4" />
@@ -332,6 +330,6 @@ const PasswordReset = () => {
       <Footer />
     </div>
   );
-};
+}
 
 export default PasswordReset;

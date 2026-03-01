@@ -11,16 +11,40 @@ import { X } from "lucide-react";
 
 const images = [
   {
+    url: "https://i.postimg.cc/ZKLFLS06/photo_5022066897021153416_w.jpg",
+    name: "Aline Novak",
+    followers: "1.5M",
+    preview: "https://i.postimg.cc/TYcqc6hg/photo_5010483172659104631_w.jpg"
+  },
+  {
+    url: "https://i.postimg.cc/5yVLw7Vp/photo-4986038619693230845-y.jpg",
+    name: "Aline",
+    followers: "1.0M",
+    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
+  },
+  {
+    url: "https://i.postimg.cc/VkDgz88n/photo-4981239732474326961-y.jpg",
+    name: "Brida Nunes",
+    followers: "1.2M",
+    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
+  },
+  {
+    url: "https://i.postimg.cc/hvTMnQDn/photo-4933860556666506114-y.jpg",
+    name: "Ester Muniz",
+    followers: "1.1M",
+    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
+  },
+  {
     url: "https://i.postimg.cc/hvFS1YhD/aline.webp",
     name: "Aline Farias",
     followers: "1.2M",
     preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
   },
   {
-    url: "https://i.postimg.cc/8zWwcTMd/download-6.jpg",
+    url: "https://i.postimg.cc/15K4dRG1/Captura_de_tela_2025_01_06_001726.png",
     name: "Mel Maia",
     followers: "958K",
-    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
+    preview: "https://i.postimg.cc/vHycXxVB/Captura_de_tela_2025_01_06_001159.png"
   },
   {
     url: "https://i.postimg.cc/TPhCqnDx/Vih.jpg",
@@ -57,6 +81,54 @@ const images = [
     name: "Luiza Sonza",
     followers: "2.3M",
     preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
+  },
+  {
+    url: "https://i.postimg.cc/R0tWX7Xz/quem-2024-06-24t135913-082.webp",
+    name: "Fernanda Campos",
+    followers: "1M",
+    preview: "https://i.postimg.cc/R0tWX7Xz/quem-2024-06-24t135913-082.webp"
+  },
+  {
+    url: "https://i.postimg.cc/ncnhq8yL/photo-5165773307293404044-y.jpg",
+    name: "MC Mirella",
+    followers: "21.5M",
+    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
+  },
+  {
+    url: "https://i.postimg.cc/brpp0bF2/photo-5105114496329517894-w.jpg",
+    name: "Martina Oliveira",
+    followers: "1.8M",
+    preview: "https://i.postimg.cc/qMZstynp/669-(1).png"
+  },
+  {
+    url: "https://i.postimg.cc/MKZzv7Qg/photo_5089461277562089048_y.jpg",
+    name: "Mari Avila",
+    followers: "2.1M",
+    preview: "https://i.postimg.cc/bY9zyCZP/photo_5040005699811258140_y.jpg"
+  },
+  {
+    url: "https://i.postimg.cc/FRgQKzsR/GWBDPZx_WUAANFz_O.jpg",
+    name: "Ketlin Groisman",
+    followers: "980K",
+    preview: "https://i.postimg.cc/d1mK03tD/Gam7RKf_Xk_AA9Z22.jpg"
+  },
+  {
+    url: "https://i.postimg.cc/L56G6Vbw/photo_5305588863735036788_y.jpg",
+    name: "Keroly Chaves",
+    followers: "1.3M",
+    preview: "https://i.postimg.cc/hvPNP05C/Gz7_gxq_W4AALSFw.jpg"
+  },
+  {
+    url: "https://i.postimg.cc/FRg5Vfv4/saiba_quem_e_mc_pipokinha_famosa_por_dancas_com_simulacao_de_sexo.webp",
+    name: "MC Pipokinha",
+    followers: "4.5M",
+    preview: "https://i.postimg.cc/LXBK3qSK/4deb19c8_b827_4e29_96ff_b8c9a78b1f4b.jpg"
+  },
+  {
+    url: "https://i.postimg.cc/dV0nnP4t/4e935ef0a41d029489890e6977a8c49d.jpg",
+    name: "Carlos",
+    followers: "1M",
+    preview: "https://i.postimg.cc/dV0nnP4t/4e935ef0a41d029489890e6977a8c49d.jpg"
   }
 ];
 
@@ -70,7 +142,7 @@ export const Carousel = () => {
   const [swipeDirection, setSwipeDirection] = useState<null | 'left' | 'right'>(null);
   const [previewOpen, setPreviewOpen] = useState(false);
   const carouselRef = useRef<HTMLDivElement>(null);
-  
+
   const { isLoading, preloadImages } = useImagePreloader(images, currentIndex);
 
   const next = () => setCurrentIndex((prev) => (prev + 1) % images.length);
@@ -134,7 +206,7 @@ export const Carousel = () => {
   return (
     <>
       <div className="relative w-full max-w-4xl mx-auto group">
-        <div 
+        <div
           ref={carouselRef}
           className="overflow-hidden rounded-2xl aspect-video relative shadow-2xl border border-border cursor-pointer"
           onMouseEnter={() => setIsHovered(true)}
@@ -152,16 +224,16 @@ export const Carousel = () => {
               <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
             </div>
           )}
-          
+
           <AnimatePresence initial={false} mode="wait">
             <CarouselImage key={currentIndex} image={images[currentIndex]} />
           </AnimatePresence>
-          
+
           <CarouselControls onPrev={(e?: any) => { e?.stopPropagation(); prev(); }} onNext={(e?: any) => { e?.stopPropagation(); next(); }} />
         </div>
-        
+
         <CarouselDots total={images.length} current={currentIndex} onChange={setCurrentIndex} />
-        
+
         <div className="absolute top-4 right-4 bg-background/60 backdrop-blur-sm text-foreground px-3 py-1 rounded-full text-sm font-medium border border-border z-10">
           {currentIndex + 1} / {images.length}
         </div>

@@ -8,18 +8,37 @@ import { features, plans } from "@/data/homePageData";
 import { HeroSection } from "@/components/HeroSection";
 import { LoadingButton } from "@/components/LoadingButton";
 import { ExclusiveCarousel } from "@/components/ExclusiveCarousel/ExclusiveCarousel";
+import { TelegramPreview } from "@/components/TelegramPreview";
+import { SocialProofBanner } from "@/components/SocialProofBanner";
+
+import { PaymentModal } from "@/components/PaymentModal";
+import { useState } from "react";
 
 const Index = () => {
   const { isLoggedIn } = useAuth();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<{ title: string; price: string; type: string } | null>(null);
+
+  const handlePlanClick = (plan: any) => {
+    setSelectedPlan(plan);
+    setIsModalOpen(true);
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
-      <HeroSection />
+      <HeroSection onCtaClick={() => handlePlanClick(plans.find(p => p.type === '1_month'))} />
+
+      {/* Social Proof Banner */}
+      <SocialProofBanner />
 
       {/* Carousel - Conteúdo Exclusivo */}
       <ExclusiveCarousel />
 
+      {/* Telegram Preview */}
+      <TelegramPreview />
+
+      {/* Features */}
       {/* Features */}
       <section className="py-16 md:py-20">
         <div className="container mx-auto px-6">
@@ -31,13 +50,13 @@ const Index = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="p-5 rounded-xl bg-card border border-border/50 text-center"
+                className="aspect-square flex flex-col items-center justify-center p-5 rounded-2xl bg-card/50 backdrop-blur-sm border border-border/50 text-center hover:border-primary/50 hover:bg-card/80 transition-all duration-300 group"
               >
-                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3">
-                  <feature.icon className="w-5 h-5 text-primary" />
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                  <feature.icon className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="font-semibold text-sm md:text-base mb-1">{feature.title}</h3>
-                <p className="text-muted-foreground text-xs md:text-sm">{feature.description}</p>
+                <h3 className="font-bold text-sm md:text-base mb-2 text-foreground">{feature.title}</h3>
+                <p className="text-muted-foreground text-xs md:text-sm leading-tight max-w-[150px]">{feature.description}</p>
               </motion.div>
             ))}
           </div>
@@ -61,9 +80,8 @@ const Index = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className={`relative rounded-xl bg-card p-6 border ${
-                  plan.popular ? "border-primary shadow-elegant" : "border-border/50"
-                }`}
+                className={`relative rounded-xl bg-card p-6 border ${plan.popular ? "border-primary shadow-elegant" : "border-border/50"
+                  }`}
               >
                 {plan.popular && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
@@ -72,7 +90,7 @@ const Index = () => {
                     </span>
                   </div>
                 )}
-                
+
                 <div className="text-center mb-6 pt-2">
                   <h3 className="text-lg font-bold mb-2">{plan.title}</h3>
                   <div className="flex items-baseline justify-center gap-1">
@@ -88,13 +106,18 @@ const Index = () => {
                   ))}
                 </ul>
 
+                {/* Hot Copy */}
+                <p className="text-sm text-center italic mb-6 text-muted-foreground/90 font-medium">
+                  "{plan.hotCopy}"
+                </p>
+
                 <LoadingButton
                   variant={plan.popular ? "premium" : "default"}
                   className="w-full"
-                  href={plan.link}
-                  loadingText="Redirecionando..."
+                  onClick={() => handlePlanClick(plan)}
+                  loadingText="Carregando..."
                 >
-                  {plan.popular ? "Garantir Acesso" : "Começar Agora"}
+                  {plan.buttonText || (plan.popular ? "Garantir Acesso" : "Começar Agora")}
                 </LoadingButton>
               </motion.div>
             ))}
@@ -103,17 +126,17 @@ const Index = () => {
       </section>
 
       {/* Reviews */}
-      <section className="py-16 md:py-20">
+      <section className="py-16 md:py-20 bg-black text-white">
         <div className="container mx-auto px-6">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">O Que Dizem Nossos Assinantes</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 text-white">O Que Dizem Nossos Assinantes</h2>
           <Reviews />
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="py-16 md:py-20 bg-muted/30">
+      <section className="py-16 md:py-20 bg-neutral-950 text-white">
         <div className="container mx-auto px-6">
-          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">Perguntas Frequentes</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 text-white">Perguntas Frequentes</h2>
           <FAQ />
         </div>
       </section>
@@ -125,16 +148,22 @@ const Index = () => {
           <p className="opacity-90 mb-6 text-sm md:text-base">
             Junte-se aos milhares de assinantes satisfeitos.
           </p>
-          <LoadingButton 
+          <LoadingButton
             variant="premium"
             className="bg-white text-primary hover:bg-white/90"
-            href="/cadastro"
-            loadingText="Redirecionando..."
+            onClick={() => handlePlanClick(plans.find(p => p.type === 'lifetime'))}
+            loadingText="Carregando..."
           >
-            Garantir Acesso VIP
+            Garantir Acesso Vitalício
           </LoadingButton>
         </div>
       </section>
+
+      <PaymentModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        plan={selectedPlan}
+      />
 
       <Footer />
     </div>

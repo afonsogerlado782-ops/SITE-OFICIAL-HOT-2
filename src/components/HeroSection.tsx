@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Play, Shield, Clock, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export const HeroSection = () => {
+export const HeroSection = ({ onCtaClick }: { onCtaClick: () => void }) => {
   return (
     <section className="relative min-h-[85vh] md:h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 z-0">
@@ -14,10 +14,11 @@ export const HeroSection = () => {
           playsInline
           className="object-cover w-full h-full"
           src="https://cdn.shopify.com/videos/c/o/v/47293994a53a4e42b1a9f2bf6f78b03b.mp4"
+          poster="https://i.postimg.cc/7G5MbG4W/Captura-de-tela-2025-01-05-234247.png"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black/90" />
       </div>
-      
+
       <div className="relative z-10 text-center px-6 max-w-2xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -32,15 +33,14 @@ export const HeroSection = () => {
             Acesso vitalício aos melhores conteúdos exclusivos
           </p>
 
-          <Link to="/planos">
-            <Button 
-              size="lg" 
-              className="bg-primary hover:bg-primary/90 text-white px-10 py-6 text-lg mt-4"
-            >
-              <Play className="w-5 h-5 mr-2 fill-current" />
-              Começar Agora
-            </Button>
-          </Link>
+          <Button
+            size="lg"
+            className="bg-primary hover:bg-primary/90 text-white px-10 py-6 text-lg mt-4"
+            onClick={onCtaClick}
+          >
+            <Play className="w-5 h-5 mr-2 fill-current" />
+            🔥 Quero Entrar Agora
+          </Button>
 
           <div className="flex flex-wrap justify-center gap-4 pt-4 text-sm text-white/60">
             {[

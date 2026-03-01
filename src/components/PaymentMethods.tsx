@@ -28,15 +28,15 @@ export const PaymentMethods = () => {
             className="flex flex-col items-center gap-1"
           >
             <div className="w-10 h-10 flex items-center justify-center bg-white rounded-md shadow-sm">
-              <img 
-                src={payment.icon} 
-                alt={payment.name} 
+              <img
+                src={payment.icon}
+                alt={payment.name}
                 className="w-6 h-6 object-contain"
                 onError={(e) => {
                   // Fallback if image fails to load
                   const target = e.target as HTMLImageElement;
                   target.src = "https://placehold.co/24x24?text=" + payment.name.charAt(0);
-                }} 
+                }}
               />
             </div>
             <span className="text-xs text-gray-500">{payment.name}</span>

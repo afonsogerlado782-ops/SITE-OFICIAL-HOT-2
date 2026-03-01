@@ -7,10 +7,21 @@ import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 
+import { PaymentModal } from "@/components/PaymentModal";
+
 export const StickyCTA = () => {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const { isLoggedIn } = useAuth();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Default plan for StickyCTA (usually the popular one)
+  const defaultPlan = {
+    title: "Vitalício",
+    type: "lifetime",
+    price: "49,90"
+  };
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,7 +43,7 @@ export const StickyCTA = () => {
     setVisible(false);
     // Salvar preferência por 24 horas
     localStorage.setItem('ctaDismissed', (Date.now() + 86400000).toString());
-    
+
     // Adicionar toast ao dispensar
     toast({
       title: "CTA ocultado",
@@ -61,7 +72,7 @@ export const StickyCTA = () => {
       className="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-primary/90 via-primary to-primary/80 py-4 shadow-lg z-50 border-t border-white/20"
     >
       <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 relative">
-        <motion.button 
+        <motion.button
           whileHover={{ scale: 1.1, rotate: 90 }}
           whileTap={{ scale: 0.9 }}
           onClick={handleDismiss}
@@ -70,15 +81,15 @@ export const StickyCTA = () => {
         >
           <X size={18} />
         </motion.button>
-        
+
         <div className="flex items-center gap-3">
-          <motion.div 
+          <motion.div
             className="hidden sm:flex shine"
-            animate={{ 
+            animate={{
               rotate: [0, 10, -10, 0],
               scale: [1, 1.1, 1]
             }}
-            transition={{ 
+            transition={{
               duration: 3,
               repeat: Infinity,
               repeatType: "reverse"
@@ -93,17 +104,22 @@ export const StickyCTA = () => {
             <p className="text-white/90 text-sm">7 dias grátis • Cancele quando quiser</p>
           </div>
         </div>
-        
-        <Link to="/planos">
-          <Button 
-            className="bg-white text-primary hover:bg-white/90 px-6 py-2 sm:py-2.5 hover-glow shadow-lg group transition-all duration-300"
-            size="sm"
-          >
-            Ver Planos
-            <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
-          </Button>
-        </Link>
+
+        <Button
+          className="bg-white text-primary hover:bg-white/90 px-6 py-2 sm:py-2.5 hover-glow shadow-lg group transition-all duration-300"
+          size="sm"
+          onClick={() => setIsModalOpen(true)}
+        >
+          Ver Planos
+          <ArrowRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-1" />
+        </Button>
       </div>
+
+      <PaymentModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        plan={defaultPlan}
+      />
     </motion.div>
   );
 };

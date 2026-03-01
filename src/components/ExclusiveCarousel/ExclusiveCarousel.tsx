@@ -41,6 +41,8 @@ export const ExclusiveCarousel = () => {
           Conteúdo Exclusivo
         </motion.h2>
 
+
+
         <div className="relative max-w-4xl mx-auto group">
           {/* Counter */}
           <div className="absolute top-4 right-4 z-20 bg-card/70 backdrop-blur-sm text-foreground px-3 py-1 rounded-full text-sm font-medium border border-border/50">
@@ -73,15 +75,27 @@ export const ExclusiveCarousel = () => {
             spaceBetween={0}
             slidesPerView={1}
             className="rounded-2xl overflow-hidden aspect-video shadow-2xl border border-border/30 cursor-pointer"
+            onClick={(swiper) => {
+              if (swiper.clickedSlide) {
+                const slideIndexAttr = swiper.clickedSlide.getAttribute("data-swiper-slide-index");
+                const slideIndex = slideIndexAttr ? parseInt(slideIndexAttr) : swiper.realIndex;
+
+                // Disable preview for Ester Muniz
+                if (models[slideIndex]?.name === "Ester Muniz") {
+                  return;
+                }
+
+                openModal(slideIndex);
+              }
+            }}
           >
             {models.map((model, index) => (
               <SwiperSlide key={index}>
-                <div 
+                <div
                   className="relative w-full h-full aspect-video"
-                  onClick={() => openModal(swiperRef.current?.realIndex ?? activeIndex)}
                 >
                   <img
-                    src={model.url}
+                    src={model.media[0].type === 'video' ? (model.media[0].poster || "") : model.media[0].url}
                     alt={model.name}
                     className="w-full h-full object-cover"
                     loading={index === 0 ? "eager" : "lazy"}
@@ -113,21 +127,21 @@ export const ExclusiveCarousel = () => {
                     {/* Interaction icons */}
                     <div className="flex gap-4">
                       <button
-                        onClick={(e) => e.stopPropagation()}
+                        onClick={(e) => { e.stopPropagation(); }}
                         className="text-foreground/70 hover:text-primary transition-colors"
                         aria-label="Curtir"
                       >
                         <Heart className="w-5 h-5" />
                       </button>
                       <button
-                        onClick={(e) => e.stopPropagation()}
+                        onClick={(e) => { e.stopPropagation(); }}
                         className="text-foreground/70 hover:text-primary transition-colors"
                         aria-label="Comentar"
                       >
                         <MessageCircle className="w-5 h-5" />
                       </button>
                       <button
-                        onClick={(e) => e.stopPropagation()}
+                        onClick={(e) => { e.stopPropagation(); }}
                         className="text-foreground/70 hover:text-primary transition-colors"
                         aria-label="Compartilhar"
                       >
@@ -146,15 +160,22 @@ export const ExclusiveCarousel = () => {
               <button
                 key={i}
                 onClick={() => swiperRef.current?.slideToLoop(i)}
-                className={`w-2.5 h-2.5 rounded-full transition-all ${
-                  i === activeIndex
-                    ? "bg-primary scale-125 shadow-lg shadow-primary/40"
-                    : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
-                }`}
+                className={`w-2.5 h-2.5 rounded-full transition-all ${i === activeIndex
+                  ? "bg-primary scale-125 shadow-lg shadow-primary/40"
+                  : "bg-muted-foreground/30 hover:bg-muted-foreground/50"
+                  }`}
                 aria-label={`Ir para slide ${i + 1}`}
               />
             ))}
           </div>
+
+          <div className="text-center mt-6">
+            <p className="text-sm md:text-base text-gray-400 animate-pulse font-medium">
+              Clique nas imagens pra ver a prévia 😈
+            </p>
+          </div>
+
+
         </div>
       </div>
 

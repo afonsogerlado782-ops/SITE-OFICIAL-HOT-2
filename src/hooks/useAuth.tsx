@@ -9,6 +9,7 @@ interface User {
   name: string;
   email: string;
   cpf?: string;
+  avatarUrl?: string;
 }
 
 interface AuthContextType {
@@ -99,6 +100,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     refreshUser();
+    
+    const handler = () => refreshUser();
+    window.addEventListener('authChanged', handler);
+    return () => {
+      window.removeEventListener('authChanged', handler);
+    };
   }, []);
 
   return (

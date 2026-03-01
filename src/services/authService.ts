@@ -4,6 +4,7 @@ interface User {
   name: string;
   email: string;
   cpf?: string;
+  avatarUrl?: string;
 }
 
 interface AuthData {
@@ -14,6 +15,7 @@ interface AuthData {
       email: string;
       password: string;
       cpf?: string;
+      avatarUrl?: string;
     };
   };
   resetTokens?: {
@@ -39,7 +41,7 @@ const initAuthData = (): AuthData => {
 };
 
 // Register a new user
-export const registerUser = (name: string, email: string, password: string, cpf?: string, acceptTerms: boolean = false): { success: boolean; message: string } => {
+export const registerUser = (name: string, email: string, password: string, cpf?: string, acceptTerms: boolean = false, avatarUrl?: string): { success: boolean; message: string } => {
   if (!acceptTerms) {
     return {
       success: false,
@@ -70,12 +72,14 @@ export const registerUser = (name: string, email: string, password: string, cpf?
   
   // Create new user
   const userId = `user_${Date.now()}`;
+  const defaultAvatar = avatarUrl || `https://api.dicebear.com/8.x/initials/svg?seed=${encodeURIComponent(name)}`;
   authData.users[email] = {
     id: userId,
     name,
     email,
     password,
-    cpf
+    cpf,
+    avatarUrl: defaultAvatar
   };
   
   // Save to localStorage
@@ -86,8 +90,10 @@ export const registerUser = (name: string, email: string, password: string, cpf?
     id: userId,
     name,
     email,
-    cpf
+    cpf,
+    avatarUrl: defaultAvatar
   }));
+  try { window.dispatchEvent(new Event('authChanged')); } catch {}
   
   return { 
     success: true, 
@@ -121,7 +127,8 @@ export const loginUser = (email: string, password: string, rememberMe: boolean =
     id: user.id,
     name: user.name,
     email: user.email,
-    cpf: user.cpf
+    cpf: user.cpf,
+    avatarUrl: user.avatarUrl
   };
   
   // Store using appropriate storage based on rememberMe
@@ -134,6 +141,7 @@ export const loginUser = (email: string, password: string, rememberMe: boolean =
     localStorage.setItem('currentUser', JSON.stringify(currentUser));
     localStorage.setItem('authPersistent', 'false');
   }
+  try { window.dispatchEvent(new Event('authChanged')); } catch {}
   
   return { 
     success: true, 
@@ -158,6 +166,7 @@ export const getCurrentUser = (): User | null => {
 export const logoutUser = (): void => {
   localStorage.removeItem('currentUser');
   localStorage.removeItem('authPersistent');
+  try { window.dispatchEvent(new Event('authChanged')); } catch {}
 };
 
 // Generate password reset token
@@ -255,11 +264,13 @@ export const socialLogin = (provider: string, userData: {name: string, email: st
   // If user doesn't exist, create a new one
   if (!user) {
     const userId = `user_${Date.now()}`;
+    const defaultAvatar = `https://api.dicebear.com/8.x/initials/svg?seed=${encodeURIComponent(userData.name)}`;
     authData.users[userData.email] = {
       id: userId,
       name: userData.name,
       email: userData.email,
-      password: `social_auth_${Math.random().toString(36).substring(2, 15)}` // Random password as they login via social
+      password: `social_auth_${Math.random().toString(36).substring(2, 15)}`,
+      avatarUrl: defaultAvatar
     };
     user = authData.users[userData.email];
     
@@ -272,11 +283,13 @@ export const socialLogin = (provider: string, userData: {name: string, email: st
     id: user.id,
     name: user.name,
     email: user.email,
-    cpf: user.cpf
+    cpf: user.cpf,
+    avatarUrl: user.avatarUrl
   };
   
   localStorage.setItem('currentUser', JSON.stringify(currentUser));
   localStorage.setItem('authPersistent', 'true'); // Social logins usually remembered
+  try { window.dispatchEvent(new Event('authChanged')); } catch {}
   
   return { 
     success: true, 

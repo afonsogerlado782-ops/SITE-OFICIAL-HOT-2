@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Play, Heart, Clock, Star } from "lucide-react";
+import { BackButton } from "@/components/BackButton";
 
 interface Movie {
   id: string;
@@ -99,9 +100,9 @@ const MyMovies = () => {
 
   const MovieCard = ({ movie }: { movie: Movie }) => (
     <div className="relative group rounded-lg overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300">
-      <img 
-        src={movie.image} 
-        alt={movie.title} 
+      <img
+        src={movie.image}
+        alt={movie.title}
         className="w-full h-[250px] object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent group-hover:from-black/90 transition-all duration-300">
@@ -128,12 +129,13 @@ const MyMovies = () => {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-black to-gray-900">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-black to-gray-900 relative">
+      <BackButton className="text-white hover:bg-white/10" />
       <Header />
-      
+
       <div className="container mx-auto px-4 py-12 flex-grow">
         <h1 className="text-3xl font-bold text-white mb-8">Minha Biblioteca</h1>
-        
+
         <Tabs defaultValue="favorites" className="w-full">
           <TabsList className="mb-8 bg-black/20 backdrop-blur-sm border border-white/10">
             <TabsTrigger value="favorites" className="gap-2">
@@ -149,7 +151,7 @@ const MyMovies = () => {
               <span>Assistidos Recentemente</span>
             </TabsTrigger>
           </TabsList>
-          
+
           <TabsContent value="favorites">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
               {favorites.map((movie) => (
@@ -157,7 +159,7 @@ const MyMovies = () => {
               ))}
             </div>
           </TabsContent>
-          
+
           <TabsContent value="watchLater">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
               {watchLater.map((movie) => (
@@ -165,7 +167,7 @@ const MyMovies = () => {
               ))}
             </div>
           </TabsContent>
-          
+
           <TabsContent value="recentlyWatched">
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
               {recentlyWatched.map((movie) => (
@@ -175,7 +177,7 @@ const MyMovies = () => {
           </TabsContent>
         </Tabs>
       </div>
-      
+
       <Footer />
     </div>
   );

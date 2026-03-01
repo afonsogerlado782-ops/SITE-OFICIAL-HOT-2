@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -9,7 +9,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { LogOut, User, Film, Play, Menu, X } from "lucide-react";
+import { LogOut, User, Play, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -45,6 +45,9 @@ export const Header = () => {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="h-9 w-9 rounded-full p-0">
                   <Avatar className="h-9 w-9">
+                    {currentUser?.avatarUrl && (
+                      <AvatarImage src={currentUser.avatarUrl} alt={currentUser.name} />
+                    )}
                     <AvatarFallback className="bg-primary text-primary-foreground text-sm">
                       {currentUser?.name.substring(0, 2).toUpperCase()}
                     </AvatarFallback>
@@ -53,7 +56,6 @@ export const Header = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
                 <Link to="/perfil"><DropdownMenuItem><User className="mr-2 h-4 w-4" />Perfil</DropdownMenuItem></Link>
-                <Link to="/meus-filmes"><DropdownMenuItem><Film className="mr-2 h-4 w-4" />Meus Filmes</DropdownMenuItem></Link>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={logout}><LogOut className="mr-2 h-4 w-4" />Sair</DropdownMenuItem>
               </DropdownMenuContent>
@@ -89,9 +91,6 @@ export const Header = () => {
                   <>
                     <Link to="/perfil" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 py-3 border-b border-border">
                       <User className="w-5 h-5" /> Perfil
-                    </Link>
-                    <Link to="/meus-filmes" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 py-3 border-b border-border">
-                      <Film className="w-5 h-5" /> Meus Filmes
                     </Link>
                     <button onClick={() => { logout(); setMobileMenuOpen(false); }} className="flex items-center gap-3 py-3 text-destructive">
                       <LogOut className="w-5 h-5" /> Sair

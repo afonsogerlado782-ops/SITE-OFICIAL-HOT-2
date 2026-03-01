@@ -8,6 +8,7 @@ import { CategoryFilter } from "@/components/CategoryFilter";
 import { MediaCard } from "@/components/MediaCard";
 import { seriesData, getSeriesCategories } from "@/data/mediaData";
 import { motion, AnimatePresence } from "framer-motion";
+import { BackButton } from "@/components/BackButton";
 
 const Series = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -17,43 +18,44 @@ const Series = () => {
 
   useEffect(() => {
     let filtered = seriesData;
-    
+
     if (searchQuery) {
-      filtered = filtered.filter(series => 
+      filtered = filtered.filter(series =>
         series.title.toLowerCase().includes(searchQuery.toLowerCase())
       );
     }
-    
+
     if (selectedCategory !== "Todos") {
       filtered = filtered.filter(series => series.category === selectedCategory);
     }
-    
+
     setFilteredSeries(filtered);
   }, [searchQuery, selectedCategory]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-black to-gray-900">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-black to-gray-900 relative">
+      <BackButton className="text-white hover:bg-white/10" />
       <Header />
-      
+
       <main className="flex-grow container mx-auto px-4 py-12">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <h1 className="text-4xl font-bold text-white">Séries</h1>
-          
-          <SearchBar 
-            onSearch={setSearchQuery} 
+
+          <SearchBar
+            onSearch={setSearchQuery}
             placeholder="Buscar séries..."
           />
         </div>
-        
-        <CategoryFilter 
+
+        <CategoryFilter
           categories={categories}
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
         />
-        
+
         <AnimatePresence mode="wait">
           {filteredSeries.length > 0 ? (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -73,7 +75,7 @@ const Series = () => {
               ))}
             </motion.div>
           ) : (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
@@ -88,7 +90,7 @@ const Series = () => {
           )}
         </AnimatePresence>
       </main>
-      
+
       <StickyCTA />
       <Footer />
     </div>
